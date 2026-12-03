@@ -12,7 +12,7 @@
 // A level is reached when every case its features cover passes, the codecs' own making or refusing included.
 // Complexity families are checked apart: each measured time, in reference operations, within its bound.
 // With --claims, exits 1 when a claimed level is not reached.
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -37,11 +37,14 @@ if (args.length === 0 || args[0].startsWith("--")) {
 }
 // What the implementation did, by codec and input
 const made = {}
-const got = { decode: new Map(), encode: new Map() }
+const got = { decode: new Map(), encode: new Map(), vocabulary: new Map() }
+// A vocabulary case's input, one text however its results file spells it
+const inputKey = (r) => JSON.stringify("vocabulary" in r ? ["vocabulary", r.vocabulary] : ["merge", r.merge])
 const timed = new Map()
 for (const r of jsonLines(args[0])) {
   if ("family" in r) timed.set(`${r.family}\u0000${r.n}`, r)
   else if ("made" in r) made[r.codec] = r.made
+  else if ("vocabulary" in r || "merge" in r) got.vocabulary.set(inputKey(r), r.got)
   else if ("text" in r) got.decode.set(`${r.codec}\u0000${r.text}`, r.got)
   else if ("quantity" in r) got.encode.set(`${r.codec}\u0000${r.quantity}`, r.got)
 }
@@ -84,6 +87,19 @@ for (const direction of ["decode", "encode"]) {
         got: g,
         want: c.expect
       })
+    }
+  }
+}
+
+// Vocabulary cases: making or refusing a vocabulary, or merging a pair, counts in both directions
+const vocabularyPath = join(root, "cases", "vocabulary.jsonl")
+if (existsSync(vocabularyPath)) {
+  for (const c of jsonLines(vocabularyPath)) {
+    const key = inputKey(c)
+    const present = got.vocabulary.has(key)
+    const g = present ? got.vocabulary.get(key) : "missing"
+    for (const direction of ["decode", "encode"]) {
+      cases[direction].push({ id: `vocabulary ${c.about}`, features: c.features, pass: g === c.expect, got: g, want: c.expect })
     }
   }
 }

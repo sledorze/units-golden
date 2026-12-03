@@ -21,6 +21,12 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "vocabulary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     }
   }
 }

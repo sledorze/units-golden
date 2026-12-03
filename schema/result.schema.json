@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "result.schema.json",
   "title": "Result",
-  "description": "One line of an implementation's results: a codec made or refused, a case run with what came out, or a complexity measurement. What is not run is left out.",
+  "description": "One line of an implementation's results: a codec made or refused, a case run with what came out (a vocabulary case included), or a complexity measurement. What is not run is left out.",
   "oneOf": [
     {
       "type": "object",
@@ -121,6 +121,88 @@
           "description": "For encode families: the text written, or null when refused."
         }
       }
+    },
+    {
+      "type": "object",
+      "required": [
+        "got"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "vocabulary"
+          ]
+        },
+        {
+          "required": [
+            "merge"
+          ]
+        }
+      ],
+      "properties": {
+        "vocabulary": {
+          "$ref": "#/$defs/vocabulary"
+        },
+        "merge": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/vocabulary"
+            },
+            {
+              "$ref": "#/$defs/vocabulary"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "got": {
+          "enum": [
+            "valid",
+            "refused",
+            "order-dependent"
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "$defs": {
+    "vocabulary": {
+      "type": "array",
+      "description": "A vocabulary as vocabulary/si.json writes one, its symbols and factors not yet checked: a refused case holds what a vocabulary must refuse.",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "units"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    }
+  }
 }

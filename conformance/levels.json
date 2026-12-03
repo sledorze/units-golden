@@ -4,11 +4,11 @@
   {
     "level": 3,
     "name": "notations",
-    "features": ["strict", "marks", "lenient", "bounds", "indian", "unit-before", "parentheses", "tight", "precision", "unit-choice", "preferred", "composed-units"]
+    "features": ["strict", "marks", "lenient", "bounds", "indian", "unit-before", "parentheses", "tight", "precision", "unit-choice", "preferred", "composed-units", "vocabularies"]
   },
   {
     "level": 4,
     "name": "full",
-    "features": ["strict", "marks", "lenient", "bounds", "indian", "unit-before", "parentheses", "tight", "precision", "unit-choice", "preferred", "composed-units", "fractions", "compound", "space-product", "any-case"]
+    "features": ["strict", "marks", "lenient", "bounds", "indian", "unit-before", "parentheses", "tight", "precision", "unit-choice", "preferred", "composed-units", "vocabularies", "fractions", "compound", "space-product", "any-case"]
   }
 ]

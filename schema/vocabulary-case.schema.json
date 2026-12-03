@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vocabulary-case.schema.json",
+  "title": "Vocabulary case",
+  "description": "One line of cases/vocabulary.jsonl: a vocabulary to make, or a pair of vocabularies to merge in either order, and whether it is valid or refused.",
+  "type": "object",
+  "required": [
+    "about",
+    "features",
+    "expect"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "vocabulary"
+      ]
+    },
+    {
+      "required": [
+        "merge"
+      ]
+    }
+  ],
+  "$defs": {
+    "vocabulary": {
+      "type": "array",
+      "description": "A vocabulary as vocabulary/si.json writes one, its symbols and factors not yet checked: a refused case holds what a vocabulary must refuse.",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "units"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "about": {
+      "type": "string",
+      "description": "What the case checks."
+    },
+    "vocabulary": {
+      "$ref": "#/$defs/vocabulary"
+    },
+    "merge": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/vocabulary"
+        },
+        {
+          "$ref": "#/$defs/vocabulary"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Two vocabularies, merged in both orders: the outcome must not depend on the order."
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expect": {
+      "enum": [
+        "valid",
+        "refused"
+      ]
+    }
+  }
+}

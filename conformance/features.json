@@ -14,5 +14,6 @@
   "fractions": "Fractions: `1/3 h`, `1 1/2 h`, `½ h`, read and written exactly.",
   "compound": "Compound amounts: `1 h 30 min`, `1 km 200 m`.",
   "space-product": "A space between units as their product: `9.81 m s^-2`.",
-  "any-case": "Units in any letter case, and refusing vocabularies where that is ambiguous."
+  "any-case": "Units in any letter case, and refusing vocabularies where that is ambiguous.",
+  "vocabularies": "Vocabularies made from declarations: refusing symbols naming two units, symbols and names with spaces, invisible or reserved characters, symbols read as numbers, factors that are not positive or past 65,536 bits; merging in either order alike, refusing merges that would depend on it."
 }

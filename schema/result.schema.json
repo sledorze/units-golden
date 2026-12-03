@@ -165,6 +165,23 @@
           ]
         }
       }
+    },
+    {
+      "type": "object",
+      "required": [
+        "operation",
+        "got"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "type": "string",
+          "description": "The case's `about`."
+        },
+        "got": {
+          "$ref": "#/$defs/outcome"
+        }
+      }
     }
   ],
   "$defs": {
@@ -203,6 +220,57 @@
           }
         }
       }
+    },
+    "value": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "description": "The dimension in normal form."
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+          "description": "The exact value in the base unit of the dimension."
+        }
+      }
+    },
+    "outcome": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/value"
+        },
+        {
+          "enum": [
+            "refused",
+            "division-by-zero",
+            "non-terminating",
+            "out-of-domain",
+            "out-of-range",
+            "order-dependent"
+          ]
+        },
+        {
+          "enum": [
+            -1,
+            0,
+            1
+          ],
+          "description": "A comparison: less, equal, greater."
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          },
+          "description": "Shares, in the order of the ratios."
+        }
+      ]
     }
   }
 }

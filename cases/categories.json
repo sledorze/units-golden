@@ -17,5 +17,8 @@
   },
   "vocabulary": {
     "vocabulary": "Vocabularies made or refused (symbols, names, factors and their bounds), and pairs merged in either order."
+  },
+  "operations": {
+    "operations": "Arithmetic on quantities read with the plain codec: sums, differences, products, quotients, conversions exact and rounded, comparison, min and max, ratios, powers, rounding to a quantum, allocation and splits by largest remainder, sums of several terms in every order."
   }
 }

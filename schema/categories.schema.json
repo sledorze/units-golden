@@ -27,6 +27,12 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     }
   }
 }

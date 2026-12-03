@@ -46,6 +46,12 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 4
+        },
+        "operations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "1 when every operation case passes."
         }
       }
     },

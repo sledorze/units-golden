@@ -9,7 +9,9 @@
 //   {"text":"1,5 km","codec":"fr","got":{"dimension":"m","value":"1500"}}
 //   {"quantity":"1500 m","codec":"fr","got":"1 500 m"}
 //   {"family":"decode plain: 1e{n} m","n":1000000,"time":24.2}
+//   {"operation":"1 km + 500 m","got":{"dimension":"m","value":"1500"}}
 // A level is reached when every case its features cover passes, the codecs' own making or refusing included.
+// Operation cases are a level of their own, 1 when every one passes.
 // Complexity families are checked apart: each measured time, in reference operations, within its bound.
 // With --claims, exits 1 when a claimed level is not reached.
 import { existsSync, readdirSync, readFileSync } from "node:fs"
@@ -37,12 +39,13 @@ if (args.length === 0 || args[0].startsWith("--")) {
 }
 // What the implementation did, by codec and input
 const made = {}
-const got = { decode: new Map(), encode: new Map(), vocabulary: new Map() }
+const got = { decode: new Map(), encode: new Map(), vocabulary: new Map(), operations: new Map() }
 // A vocabulary case's input, one text however its results file spells it
 const inputKey = (r) => JSON.stringify("vocabulary" in r ? ["vocabulary", r.vocabulary] : ["merge", r.merge])
 const timed = new Map()
 for (const r of jsonLines(args[0])) {
-  if ("family" in r) timed.set(`${r.family}\u0000${r.n}`, r)
+  if ("operation" in r) got.operations.set(r.operation, r.got)
+  else if ("family" in r) timed.set(`${r.family}\u0000${r.n}`, r)
   else if ("made" in r) made[r.codec] = r.made
   else if ("vocabulary" in r || "merge" in r) got.vocabulary.set(inputKey(r), r.got)
   else if ("text" in r) got.decode.set(`${r.codec}\u0000${r.text}`, r.got)
@@ -126,6 +129,21 @@ for (const direction of ["decode", "encode"]) {
   }
   if (blocking.length > shown) console.log(`  … ${blocking.length - shown} more`)
 }
+// Operations: each case's outcome, exactly
+const operationsPath = join(root, "cases", "operations.jsonl")
+if (existsSync(operationsPath)) {
+  const all = jsonLines(operationsPath).map((c) => {
+    const present = got.operations.has(c.about)
+    const g = present ? got.operations.get(c.about) : "missing"
+    return { id: `operation ${c.about}`, pass: present && same(g, c.expect), got: g, want: c.expect }
+  })
+  const passed = all.filter((c) => c.pass).length
+  report.operations = passed === all.length ? 1 : 0
+  console.log(`operations: level ${report.operations}, ${passed}/${all.length} cases pass`)
+  const failing = all.filter((c) => !c.pass)
+  for (const c of failing.slice(0, shown)) console.log(`  ${c.id}: got ${JSON.stringify(c.got)}, want ${JSON.stringify(c.want)}`)
+  if (failing.length > shown) console.log(`  … ${failing.length - shown} more`)
+}
 // Complexity: a time t(L), in reference operations (the same implementation's cold time for the reference input), is
 // within C × f(L / L0): f(x) = x^degree × max(1, log2 x)^log, L0 the reference's length, L the input's length (decode)
 // or the text written's (encode, the input's when refused). Lengths count code points.
@@ -156,7 +174,7 @@ if (timed.size > 0) {
 }
 if (claimsPath !== undefined) {
   const claims = json(claimsPath).levels ?? {}
-  for (const direction of ["decode", "encode"]) {
+  for (const direction of ["decode", "encode", "operations"]) {
     const claimed = claims[direction] ?? 0
     if (claimed > report[direction]) {
       console.log(`claim not met: ${direction} level ${claimed}, reached ${report[direction]}`)

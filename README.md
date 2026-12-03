@@ -16,7 +16,7 @@ implementation at the level it reaches (see [Conformance](#conformance)).
 ```
 vocabulary/si.json      the units: SI base and derived units, prefixes, and non-SI units with exact factors
 options.json            the default options, and the two named readings (lenient, strict) spelled out flag by flag
-codecs.json             29 named codecs: options over the defaults, and the features they need
+codecs.json             31 named codecs: options over the defaults, and the features they need
 cases/decode/*.jsonl    texts, and what each codec reads from them: one case per line
 cases/encode/*.jsonl    quantities, and what each codec writes for them: one case per line
 cases/categories.json   what each case file holds
@@ -157,6 +157,11 @@ written, or null) for encode families. `conformance/check.mjs` reports the measu
 - **Exact or refused.** A text is read exactly or refused. A quantity is written exactly, rounded only by an
   explicit `precision`, or refused (for example `5 km/h^2` in the base unit, `m·s^-2`, has no finite decimal).
 - **Writers write only what their own reader reads back**, within `maximumLength` and the exponent bounds.
+- **Every text written is a fixed point**: read back and written again with the same codec, it is the same text.
+  A compact unit is therefore the compact unit of the amount as written, rounded (`999.6 m` to no decimals is
+  `1 km`, not `1000 m`); a unit with no family among the symbols is compacted in its base unit's family, the base
+  unit included (`12 kWh/km` is `43.2 kN`, `1 km^3` is `1000000000 m^3`); and compact units with a precision
+  coarser than whole units are refused, since no unit then writes a value the same way twice.
 - **No ambiguity is resolved by guessing.** For example:
   - `1,234 km` is 1 234 km where `,` groups digits, 1.234 km where it is the decimal mark, and refused where no
     digits are grouped.

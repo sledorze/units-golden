@@ -2,19 +2,50 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "vocabulary.schema.json",
   "title": "Vocabulary",
-  "description": "Unit symbols by dimension. A key that is a name declares a base dimension, also a symbol of its base unit; `1` is dimensionless; other keys are dimensions in normal form. Each symbol's factor to the base unit is an integer n for 10^n, or a positive decimal string for an exact factor.",
+  "description": "Unit symbols by dimension, in order: the first symbol of a unit is the one written. A dimension that is a name declares a base dimension, also a symbol of its base unit; `1` is dimensionless; other dimensions are in normal form. Each symbol's factor to the base unit is an integer n for 10^n, or a positive decimal string for an exact factor.",
   "type": "object",
-  "required": ["vocabulary"],
+  "required": [
+    "vocabulary"
+  ],
+  "additionalProperties": false,
   "properties": {
     "vocabulary": {
-      "type": "object",
-      "additionalProperties": {
+      "type": "array",
+      "items": {
         "type": "object",
-        "additionalProperties": {
-          "oneOf": [
-            { "type": "integer" },
-            { "type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$" }
-          ]
+        "required": [
+          "dimension",
+          "units"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    }
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
         }
       }
     }

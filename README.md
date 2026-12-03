@@ -22,17 +22,19 @@ schema/*.schema.json    JSON Schemas of the files above
 
 ## Vocabulary
 
-`vocabulary/si.json` maps dimensions to their symbols:
+`vocabulary/si.json` lists dimensions and their symbols, in order:
 
 ```json
-"m": { "km": 3, "in": "0.0254", "mi": "1609.344" },
-"kg·m^2·s^-2": { "J": 0, "kWh": "3600000" }
+{ "dimension": "m", "units": [["km", 3], ["in", "0.0254"], ["mi", "1609.344"]] },
+{ "dimension": "kg·m^2·s^-2", "units": [["J", 0], ["kWh", "3600000"]] }
 ```
 
-- A key that is a name (`m`, `kg`, `s`, `A`, `K`, `mol`, `cd`) declares a base dimension. The name is also the symbol of
-  its base unit.
+- Order matters: when several symbols name one unit (`Hz` and `Bq`, `Gy` and `Sv`), the first is written. Lists
+  are used rather than objects because JSON object members have no order.
+- A dimension that is a name (`m`, `kg`, `s`, `A`, `K`, `mol`, `cd`) declares a base dimension. The name is
+  also the symbol of its base unit.
 - `1` is the dimensionless dimension (`%`, `‰`, `ppm`).
-- Other keys are dimensions in normal form (see below).
+- Other dimensions are given in normal form (see below).
 - A factor is either an integer `n`, meaning `10^n` base units, or a decimal string giving an exact factor.
 - Symbols may be composed when reading and writing: `km/h^2`, `kg·m/s^2`, `m²`, `m⁻¹`.
 - The micro sign `µ` (U+00B5) and the Greek mu `μ` (U+03BC) read alike. The declared spelling is the one written.

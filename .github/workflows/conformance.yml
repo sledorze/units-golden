@@ -1,0 +1,21 @@
+name: conformance
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every registered implementation's claims
+        run: |
+          status=0
+          for dir in implementations/*/; do
+            [ -f "$dir/implementation.json" ] || continue
+            echo "== $dir"
+            node conformance/check.mjs "$dir/results.json" --claims "$dir/implementation.json" --failures 5 || status=1
+          done
+          exit $status

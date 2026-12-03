@@ -130,6 +130,13 @@
             ]
           }
         }
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Features (conformance/features.json) the codec's options need; its cases need them."
       }
     }
   }

@@ -1,0 +1,18 @@
+{
+  "strict": "Reads only what is written (the strict reading) and writes with the default layout: `5 m`, `-1.5 km`.",
+  "lenient": "The lenient reading: scientific and ×10 exponents, `+`, `−`, `.5`, leading zeros, extra spaces, attached units, lookalikes, ungrouped digits, amounts without a unit, a unit before the amount, `µ` and `μ`; with every refusal the cases expect.",
+  "marks": "Decimal and group marks other than the default (`1,234.5`, `1 234,5`, `1.234,5`, `1'234.5`), in thousands.",
+  "bounds": "A longest text read, and writers refusing longer texts; exponent bounds.",
+  "indian": "Indian digit grouping: `12,34,567`.",
+  "unit-before": "Units written before the amount: `m 5`, `km/h 90`.",
+  "parentheses": "Negatives in parentheses: `(5 m)`, `(5) m`, `m (5)`.",
+  "tight": "No space between amount and unit: `5m`.",
+  "precision": "Rounding written amounts to a number of decimals by a mode; refusing or keeping excess decimals when reading.",
+  "unit-choice": "Writing in the base unit, or in the largest prefix keeping the amount at least 1 (compact).",
+  "preferred": "A preferred unit per dimension, a symbol or composed (`km/h`); refusing preferred units that start like a number.",
+  "composed-units": "Writing units composed of symbols, the plainest (`km/h^2`, `mol/L`), else the base unit's normal form, or refusing.",
+  "fractions": "Fractions: `1/3 h`, `1 1/2 h`, `½ h`, read and written exactly.",
+  "compound": "Compound amounts: `1 h 30 min`, `1 km 200 m`.",
+  "space-product": "A space between units as their product: `9.81 m s^-2`.",
+  "any-case": "Units in any letter case, and refusing vocabularies where that is ambiguous."
+}

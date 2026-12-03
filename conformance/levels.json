@@ -1,0 +1,14 @@
+[
+  { "level": 1, "name": "strict", "features": ["strict", "marks"] },
+  { "level": 2, "name": "lenient", "features": ["strict", "marks", "lenient", "bounds"] },
+  {
+    "level": 3,
+    "name": "notations",
+    "features": ["strict", "marks", "lenient", "bounds", "indian", "unit-before", "parentheses", "tight", "precision", "unit-choice", "preferred", "composed-units"]
+  },
+  {
+    "level": 4,
+    "name": "full",
+    "features": ["strict", "marks", "lenient", "bounds", "indian", "unit-before", "parentheses", "tight", "precision", "unit-choice", "preferred", "composed-units", "fractions", "compound", "space-product", "any-case"]
+  }
+]

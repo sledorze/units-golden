@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "results.schema.json",
+  "title": "Results",
+  "description": "What an implementation made of every codec, read from every text and wrote for every quantity.",
+  "type": "object",
+  "required": ["codecs", "decode", "encode"],
+  "properties": {
+    "codecs": {
+      "type": "object",
+      "description": "By codec name: whether the implementation made the codec, refused its options, or does not support them.",
+      "additionalProperties": { "enum": ["made", "refused", "unsupported"] }
+    },
+    "decode": {
+      "type": "object",
+      "description": "By codec name, then text: the quantity read, or null when refused. Texts not run are left out.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["dimension", "value"],
+              "properties": { "dimension": { "type": "string" }, "value": { "type": "string" } }
+            }
+          ]
+        }
+      }
+    },
+    "encode": {
+      "type": "object",
+      "description": "By codec name, then quantity: the text written, or null when refused. Quantities not run are left out.",
+      "additionalProperties": { "type": "object", "additionalProperties": { "type": ["string", "null"] } }
+    }
+  }
+}

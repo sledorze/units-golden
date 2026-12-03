@@ -4,27 +4,44 @@
   "title": "Decode cases",
   "description": "Texts read by named codecs: for each codec, the quantity read, or null when the text is refused.",
   "type": "object",
-  "required": ["about", "cases"],
+  "required": [
+    "about",
+    "cases"
+  ],
   "additionalProperties": false,
   "properties": {
-    "about": { "type": "string" },
+    "about": {
+      "type": "string"
+    },
     "cases": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["text", "expect"],
+        "required": [
+          "text",
+          "expect"
+        ],
         "additionalProperties": false,
         "properties": {
-          "text": { "type": "string", "description": "The text read." },
+          "text": {
+            "type": "string",
+            "description": "The text read."
+          },
           "expect": {
             "type": "object",
             "description": "Keyed by codec name (codecs.json).",
             "additionalProperties": {
               "oneOf": [
-                { "type": "null", "description": "The codec refuses the text." },
+                {
+                  "type": "null",
+                  "description": "The codec refuses the text."
+                },
                 {
                   "type": "object",
-                  "required": ["dimension", "value"],
+                  "required": [
+                    "dimension",
+                    "value"
+                  ],
                   "additionalProperties": false,
                   "properties": {
                     "dimension": {
@@ -43,6 +60,13 @@
           }
         }
       }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Features (conformance/features.json) every case of the file needs, besides its codec's."
     }
   }
 }

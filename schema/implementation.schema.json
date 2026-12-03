@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "implementation.schema.json",
+  "title": "Implementation",
+  "description": "A registered implementation: what it is, where it lives, and the conformance levels it claims.",
+  "type": "object",
+  "required": ["name", "language", "url", "version", "levels"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string" },
+    "language": { "type": "string" },
+    "url": { "type": "string", "format": "uri", "description": "Its public repository or package page." },
+    "version": { "type": "string", "description": "The version the results were produced with." },
+    "levels": {
+      "type": "object",
+      "description": "The levels claimed (conformance/levels.json), 0 for none; checked against results.json.",
+      "required": ["decode", "encode"],
+      "additionalProperties": false,
+      "properties": {
+        "decode": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "encode": { "type": "integer", "minimum": 0, "maximum": 4 }
+      }
+    },
+    "runner": { "type": "string", "format": "uri", "description": "Where the code producing results.json lives." },
+    "notes": { "type": "string", "description": "Scope or technical limits behind the levels claimed." }
+  }
+}

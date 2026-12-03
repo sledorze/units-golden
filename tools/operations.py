@@ -159,6 +159,47 @@ for terms in [["1 km", "1 m", "1 mm"], ["1e-900 m", "1 m", "-1e-900 m"], ["1 h",
     e = val(xs[0][0], sum(x[1] for x in xs)) if all(same(xs[0], x) for x in xs) else "refused"
     case(f"sum of {terms}, in every order", "sumAll", terms, e)
 
+# Equal values, same outcome: each case again with its quantities written in other units of their dimension.
+# divide and pow are left out: their outcome depends on how the arguments are written (see the README).
+by_dimension = {}
+for sym, (dim, f) in units.items():
+    if sym: by_dimension.setdefault(dim_text(dim), []).append((sym, f))
+
+def decimal_text(v):
+    """A rational with a finite decimal form, written as a decimal; None past 30 digits."""
+    if not decimal(v): return None
+    k = 0
+    while (v * 10 ** k).denominator != 1: k += 1
+    n = v * 10 ** k
+    digits = str(abs(n.numerator)).rjust(k + 1, "0")
+    if len(digits) > 30: return None
+    whole, frac = digits[: len(digits) - k], digits[len(digits) - k :]
+    t = whole + ("." + frac if k else "")
+    if k: t = t.rstrip("0").rstrip(".")
+    return ("-" if n < 0 else "") + t
+
+def rewritings(text):
+    """Other writings of a quantity's value, in other units of its dimension, in vocabulary order."""
+    amount, _, sym = text.partition(" ")
+    dim, v = q(text)
+    out = []
+    for other, f in by_dimension.get(dim_text(dim), []):
+        if other == sym: continue
+        t = decimal_text(v / f)
+        if t is not None: out.append(f"{t} {other}")
+    return out
+
+variants = []
+for c in cases:
+    if c["op"] in ("divide", "pow"): continue
+    options = [rewritings(a) for a in c["args"]]
+    # the plainest other writing of each argument, then a second one: two variants a case at most
+    for i in range(2):
+        args = [o[min(i, len(o) - 1)] if o else a for a, o in zip(c["args"], options)]
+        if args == c["args"] or any(args == v["args"] for v in variants if v["about"].startswith(c["about"] + ",")): continue
+        variants.append({**c, "about": f"{c['about']}, written {' and '.join(args)}", "args": args})
+cases += variants
+
 with open(out, "w") as f:
     for c in cases: f.write(json.dumps(c, ensure_ascii=False) + "\n")
 print(len(cases), "cases")

@@ -224,6 +224,10 @@ What the operations mean:
 - **Allocation is by largest remainder.** `allocate` gives each ratio a whole number of `quantum`s: the floor of
   its exact share, then one more to the largest remainders, ties to the first. The sign is set aside first, so
   `-10 m` in 3 parts is `-4, -3, -3`. The quantity must be a whole number of quanta, else `out-of-domain`.
+- **Equal values, same outcome.** Each case is run again with its quantities written in other units: `1 km` as
+  `1000 m`, `1 h` as `3600000 ms`. The outcome must not change. Exception, under review: the outcome of `divide`
+  and `pow` depends today on the units the arguments are written in (`1 km ÷ 4 h` is `0.25 km/h`, while
+  `1000 m ÷ 14400 s` is `non-terminating`), so their cases are not rewritten.
 - **Sums are the same in every order.** A `sumAll` case is run in every order of its terms. An implementation
   whose total depends on the order reports `order-dependent`.
 

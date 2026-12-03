@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "encode-cases.schema.json",
+  "title": "Encode cases",
+  "description": "Quantities written by named codecs: for each codec, the text written, or null when writing is refused.",
+  "type": "object",
+  "required": ["about", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "about": { "type": "string" },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["quantity", "expect"],
+        "additionalProperties": false,
+        "properties": {
+          "quantity": {
+            "type": "string",
+            "description": "The quantity written, given as the text the `plain` codec reads it from: its amount and its unit as written there."
+          },
+          "expect": {
+            "type": "object",
+            "description": "Keyed by codec name (codecs.json).",
+            "additionalProperties": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

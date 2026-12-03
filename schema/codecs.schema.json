@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "codecs.schema.json",
+  "title": "Codecs",
+  "description": "Named codecs over the vocabulary: options over the defaults of options.json.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": [
+      "options"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "valid": {
+        "const": false,
+        "description": "Present when the options are refused: no codec is made of them."
+      },
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decimal": {
+            "enum": [
+              ".",
+              ","
+            ]
+          },
+          "group": {
+            "enum": [
+              "",
+              ",",
+              ".",
+              " ",
+              "'",
+              "’",
+              " ",
+              " ",
+              " "
+            ]
+          },
+          "grouping": {
+            "enum": [
+              "thousands",
+              "indian"
+            ]
+          },
+          "space": {
+            "enum": [
+              "",
+              " ",
+              " ",
+              " "
+            ]
+          },
+          "position": {
+            "enum": [
+              "after",
+              "before"
+            ]
+          },
+          "negative": {
+            "enum": [
+              "minus",
+              "parentheses"
+            ]
+          },
+          "fractions": {
+            "type": "boolean"
+          },
+          "precision": {
+            "type": "object",
+            "required": [
+              "scale",
+              "mode"
+            ],
+            "properties": {
+              "scale": {
+                "type": "integer"
+              },
+              "minimum": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mode": {
+                "enum": [
+                  "ceil",
+                  "floor",
+                  "to-zero",
+                  "from-zero",
+                  "half-ceil",
+                  "half-floor",
+                  "half-to-zero",
+                  "half-from-zero",
+                  "half-even",
+                  "half-odd"
+                ]
+              }
+            }
+          },
+          "unit": {
+            "oneOf": [
+              {
+                "enum": [
+                  "as-is",
+                  "base",
+                  "compact"
+                ]
+              },
+              {
+                "type": "object",
+                "description": "A preferred unit per dimension (normal form): a symbol or a unit composed of symbols.",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "read": {
+            "oneOf": [
+              {
+                "enum": [
+                  "lenient",
+                  "strict"
+                ]
+              },
+              {
+                "type": "object",
+                "description": "Flags over the lenient reading (options.json)."
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

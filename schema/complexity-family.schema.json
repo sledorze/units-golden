@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "complexity-family.schema.json",
+  "title": "Complexity family",
+  "description": "One line of cases/complexity.jsonl: inputs over sizes n, and an upper bound on their cold time, in reference operations, as a function of their length L.",
+  "type": "object",
+  "required": [
+    "family",
+    "about",
+    "direction",
+    "codec",
+    "input",
+    "sizes",
+    "size",
+    "reference",
+    "bound"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "family": {
+      "type": "string",
+      "description": "A unique name."
+    },
+    "about": {
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "decode",
+        "encode"
+      ]
+    },
+    "codec": {
+      "type": "string",
+      "description": "A codec name (codecs.json)."
+    },
+    "input": {
+      "description": "How the input of size n is made: a template with {n} replaced by n in decimal, or prefix + repeat × n + suffix. An encode input is the text the plain codec reads the quantity from.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "template"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "template": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "repeat",
+            "prefix",
+            "suffix"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repeat": {
+              "type": "string"
+            },
+            "prefix": {
+              "type": "string"
+            },
+            "suffix": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "sizes": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "size": {
+      "enum": [
+        "input",
+        "output"
+      ],
+      "description": "What L counts, in code points: the text read, or the text written (the input when the write is refused)."
+    },
+    "reference": {
+      "type": "object",
+      "description": "The reference input: its cold time with the same codec is the unit of time, its length L0.",
+      "oneOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "quantity"
+          ]
+        }
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string"
+        }
+      }
+    },
+    "bound": {
+      "type": "object",
+      "required": [
+        "degree",
+        "log",
+        "constant"
+      ],
+      "additionalProperties": false,
+      "description": "time ≤ constant × x^degree × max(1, log2 x)^log, x = max(1, L / L0).",
+      "properties": {
+        "degree": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "log": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "constant": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

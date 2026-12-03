@@ -8,7 +8,9 @@
 //   {"codec":"fr","made":"made"}
 //   {"text":"1,5 km","codec":"fr","got":{"dimension":"m","value":"1500"}}
 //   {"quantity":"1500 m","codec":"fr","got":"1 500 m"}
+//   {"family":"decode plain: 1e{n} m","n":1000000,"time":24.2}
 // A level is reached when every case its features cover passes, the codecs' own making or refusing included.
+// Complexity families are checked apart: each measured time, in reference operations, within its bound.
 // With --claims, exits 1 when a claimed level is not reached.
 import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
@@ -36,8 +38,10 @@ if (args.length === 0 || args[0].startsWith("--")) {
 // What the implementation did, by codec and input
 const made = {}
 const got = { decode: new Map(), encode: new Map() }
+const timed = new Map()
 for (const r of jsonLines(args[0])) {
-  if ("made" in r) made[r.codec] = r.made
+  if ("family" in r) timed.set(`${r.family}\u0000${r.n}`, r)
+  else if ("made" in r) made[r.codec] = r.made
   else if ("text" in r) got.decode.set(`${r.codec}\u0000${r.text}`, r.got)
   else if ("quantity" in r) got.encode.set(`${r.codec}\u0000${r.quantity}`, r.got)
 }
@@ -105,6 +109,34 @@ for (const direction of ["decode", "encode"]) {
     console.log(`  ${c.id}: got ${JSON.stringify(c.got)}, want ${JSON.stringify(c.want)}  [${c.features.join(", ")}]`)
   }
   if (blocking.length > shown) console.log(`  … ${blocking.length - shown} more`)
+}
+// Complexity: a time t(L), in reference operations (the same implementation's cold time for the reference input), is
+// within C × f(L / L0): f(x) = x^degree × max(1, log2 x)^log, L0 the reference's length, L the input's length (decode)
+// or the text written's (encode, the input's when refused). Lengths count code points.
+const length = (s) => [...s].length
+const inputOf = (i, n) =>
+  i.template !== undefined ? i.template.replaceAll("{n}", String(n)) : i.prefix + i.repeat.repeat(n) + i.suffix
+const complexityPath = join(root, "cases", "complexity.jsonl")
+let measured = 0
+const over = []
+for (const f of jsonLines(complexityPath)) {
+  const l0 = length(f.reference.text ?? f.reference.quantity)
+  for (const n of f.sizes) {
+    const r = timed.get(`${f.family}\u0000${n}`)
+    if (r === undefined) continue
+    measured++
+    const input = inputOf(f.input, n)
+    const l = f.size === "output" && typeof r.got === "string" ? length(r.got) : length(input)
+    const x = Math.max(1, l / l0)
+    const budget = f.bound.constant * x ** f.bound.degree * Math.max(1, Math.log2(x)) ** f.bound.log
+    if (!(r.time <= budget)) over.push(`${f.family} n=${n} (L=${l}): ${r.time} reference operations, bound ${budget.toFixed(0)}`)
+  }
+}
+if (timed.size > 0) {
+  const families = jsonLines(complexityPath).reduce((k, f) => k + f.sizes.length, 0)
+  console.log(`complexity: ${measured - over.length}/${families} measurements within their bounds`)
+  for (const o of over.slice(0, shown)) console.log(`  ${o}`)
+  if (over.length > 0) failed = true
 }
 if (claimsPath !== undefined) {
   const claims = json(claimsPath).levels ?? {}

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "result.schema.json",
   "title": "Result",
-  "description": "One line of an implementation's results: a codec made or refused, or a case run with what came out. Cases not run are left out.",
+  "description": "One line of an implementation's results: a codec made or refused, a case run with what came out, or a complexity measurement. What is not run is left out.",
   "oneOf": [
     {
       "type": "object",
@@ -90,6 +90,35 @@
             "string",
             "null"
           ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "family",
+        "n",
+        "time"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer"
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The least cold time of one call, divided by the reference's, measured in the same run."
+        },
+        "got": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "For encode families: the text written, or null when refused."
         }
       }
     }

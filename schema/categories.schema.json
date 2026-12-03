@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "categories.schema.json",
+  "title": "Categories",
+  "description": "What each case file holds, by direction and file name (without .jsonl).",
+  "type": "object",
+  "required": [
+    "decode",
+    "encode"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "decode": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "encode": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

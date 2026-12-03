@@ -2,26 +2,45 @@
 // Checks an implementation's results against the golden cases, and reports the conformance level it reaches for
 // reading (decode) and writing (encode). No dependencies: Node 18 or later.
 //
-//   node conformance/check.mjs <results.json> [--claims <implementation.json>] [--failures <n>]
+//   node conformance/check.mjs <results.jsonl> [--claims <implementation.json>] [--failures <n>]
 //
-// A level is reached when every case its features cover passes: a case needs the features of its codec and of its
-// file. With --claims, exits 1 when a claimed level is not reached.
+// Results are JSON lines, one per codec made or refused and one per case run (schema/result.schema.json):
+//   {"codec":"fr","made":"made"}
+//   {"text":"1,5 km","codec":"fr","got":{"dimension":"m","value":"1500"}}
+//   {"quantity":"1500 m","codec":"fr","got":"1 500 m"}
+// A level is reached when every case its features cover passes, the codecs' own making or refusing included.
+// With --claims, exits 1 when a claimed level is not reached.
 import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const json = (path) => JSON.parse(readFileSync(path, "utf8"))
+const jsonLines = (path) =>
+  readFileSync(path, "utf8").split("\n").filter((l) => l.trim() !== "").map((l, i) => {
+    try {
+      return JSON.parse(l)
+    } catch {
+      throw new Error(`${path}:${i + 1}: not JSON`)
+    }
+  })
 const args = process.argv.slice(2)
 const flag = (name) => {
   const i = args.indexOf(name)
   return i === -1 ? undefined : args[i + 1]
 }
 if (args.length === 0 || args[0].startsWith("--")) {
-  console.error("usage: node conformance/check.mjs <results.json> [--claims <implementation.json>] [--failures <n>]")
+  console.error("usage: node conformance/check.mjs <results.jsonl> [--claims <implementation.json>] [--failures <n>]")
   process.exit(2)
 }
-const results = json(args[0])
+// What the implementation did, by codec and input
+const made = {}
+const got = { decode: new Map(), encode: new Map() }
+for (const r of jsonLines(args[0])) {
+  if ("made" in r) made[r.codec] = r.made
+  else if ("text" in r) got.decode.set(`${r.codec}\u0000${r.text}`, r.got)
+  else if ("quantity" in r) got.encode.set(`${r.codec}\u0000${r.quantity}`, r.got)
+}
 const claimsPath = flag("--claims")
 const shown = Number(flag("--failures") ?? 10)
 
@@ -33,33 +52,34 @@ const value = (x) => x === null || x === undefined ? null : { dimension: x.dimen
 // Every case, with the features it needs and whether the results pass it
 const cases = { decode: [], encode: [] }
 for (const [name, codec] of Object.entries(codecs)) {
-  const made = results.codecs?.[name]
   const expected = codec.valid === false ? "refused" : "made"
   // Making or refusing the codec is a case of both directions
   for (const direction of ["decode", "encode"]) {
     cases[direction].push({
       id: `codec ${name}`,
       features: codec.features,
-      pass: made === expected,
-      got: made ?? "missing",
+      pass: made[name] === expected,
+      got: made[name] ?? "missing",
       want: expected
     })
   }
 }
 for (const direction of ["decode", "encode"]) {
   const dir = join(root, "cases", direction)
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
-    const data = json(join(dir, file))
-    const key = direction === "decode" ? "text" : "quantity"
-    for (const c of data.cases) {
-      for (const [name, want] of Object.entries(c.expect)) {
-        const features = [...new Set([...codecs[name].features, ...(data.features ?? [])])]
-        const row = results[direction]?.[name]
-        const present = row !== undefined && Object.hasOwn(row, c[key])
-        const got = present ? row[c[key]] : "missing"
-        const pass = present && (direction === "decode" ? same(value(got), want) : same(got, want))
-        cases[direction].push({ id: `${direction} ${name} ${JSON.stringify(c[key])}`, features, pass, got, want })
-      }
+  const key = direction === "decode" ? "text" : "quantity"
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".jsonl")).sort()) {
+    for (const c of jsonLines(join(dir, file))) {
+      const id = `${c.codec}\u0000${c[key]}`
+      const present = got[direction].has(id)
+      const g = present ? got[direction].get(id) : "missing"
+      const pass = present && (direction === "decode" ? same(value(g), c.expect) : same(g, c.expect))
+      cases[direction].push({
+        id: `${direction} ${c.codec} ${JSON.stringify(c[key])}`,
+        features: c.features,
+        pass,
+        got: g,
+        want: c.expect
+      })
     }
   }
 }

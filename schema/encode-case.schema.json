@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "encode-case.schema.json",
+  "title": "Encode case",
+  "description": "One line of cases/encode/*.jsonl: a quantity, a codec, and what the codec must write for it.",
+  "type": "object",
+  "required": [
+    "quantity",
+    "codec",
+    "features",
+    "expect"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "quantity": {
+      "type": "string",
+      "description": "The quantity, as the `plain` codec writes it."
+    },
+    "codec": {
+      "type": "string",
+      "description": "A codec name (codecs.json)."
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The features (conformance/features.json) the case needs."
+    },
+    "expect": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The text written, or null when the codec refuses to write the quantity."
+    }
+  }
+}

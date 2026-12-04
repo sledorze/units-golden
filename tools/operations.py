@@ -81,10 +81,28 @@ for a, b in [("2 m", "3 m"), ("1.5 km", "2 h"), ("3 N", "2 m"), ("4 s", "2 Hz"),
     case(f"{a} × {b}", "multiply", [a, b], val(mul_dim(x[0], y[0]), x[1] * y[1]))
 for a, b in [("6 m", "3 s"), ("1 km", "4 h"), ("1 m", "3 s"), ("1 m", "0 s"), ("0 m", "2 s"), ("1 mi", "1 h"), ("1 km", "3 min"), ("3 km", "3 h")]:
     x, y = q(a), q(b)
-    # the quotient is in the quotient of the units: its amount, the amounts' quotient, must be a decimal
-    if y[1] == 0: e = "division-by-zero"
-    else: e = val(mul_dim(x[0], y[0], -1), x[1] / y[1]) if decimal(F(a.split(" ")[0]) / F(b.split(" ")[0])) else "non-terminating"
+    # exact for every divisor but zero: what has no finite decimal goes into the unit's factor
+    e = "division-by-zero" if y[1] == 0 else val(mul_dim(x[0], y[0], -1), x[1] / y[1])
     case(f"{a} ÷ {b}", "divide", [a, b], e)
+# quotients and powers converted into a unit: exact where the amount there is a decimal, whatever the arguments' units
+def unit_of(u):
+    """A unit's dimension and factor: a symbol, or a quotient of two (`km/h`)."""
+    if "/" not in u: return units[u]
+    (nd, nf), (dd, df) = (units[p] for p in u.split("/"))
+    return mul_dim(nd, dd, -1), nf / df
+
+def converted(dim, v, u):
+    ud, uf = unit_of(u)
+    if dim_text(ud) != dim_text(dim): return "refused"
+    return val(dim, v) if decimal(v / uf) else "non-terminating"
+for a, b, u in [("1 km", "3 min", "km/h"), ("1000 m", "180 s", "km/h"), ("1 km", "3 min", "m/s"), ("1 mi", "1 h", "km/h"),
+                ("100 km", "2 h", "km/h"), ("1 km", "4 h", "m/s"), ("1 km", "0 h", "km/h")]:
+    x, y = q(a), q(b)
+    e = "division-by-zero" if y[1] == 0 else converted(mul_dim(x[0], y[0], -1), x[1] / y[1], u)
+    case(f"{a} ÷ {b} in {u}", "divide", [a, b], e, unit=u)
+for a, n, u in [("3 min", -1, "Hz"), ("180 s", -1, "Hz"), ("4 ms", -1, "kHz"), ("7 min", -1, "Hz")]:
+    x = q(a)
+    case(f"{a} to the power {n} in {u}", "pow", [a], converted({k: v * n for k, v in x[0].items()}, x[1] ** n, u), n=n, unit=u)
 # conversion, exact and rounded
 for a, u in [("1 mi", "km"), ("1 h", "min"), ("90 min", "h"), ("1 m", "ft"), ("1 kg", "lb"), ("1 m", "s"), ("2.5 km", "m")]:
     x, (ud, uf) = q(a), units[u]
@@ -118,8 +136,8 @@ for a, n in [("2 m", 3), ("2 m", -1), ("3 m", -1), ("0 m", -1), ("0 m", 0), ("1.
     x = q(a)
     if x[1] == 0 and n < 0: e = "division-by-zero"
     else:
-        # the power is in the unit's power: its amount, the amount's power, must be a decimal
-        e = val({k: v * n for k, v in x[0].items()}, x[1] ** n) if decimal(F(a.split(" ")[0]) ** n) else "non-terminating"
+        # exact as divide: what has no finite decimal goes into the unit's factor
+        e = val({k: v * n for k, v in x[0].items()}, x[1] ** n)
     case(f"{a} to the power {n}", "pow", [a], e, n=n)
 # rounding to a quantum
 for a, qu, m in [("1.234 m", "0.01 m", "half-even"), ("1.235 m", "0.01 m", "half-even"), ("1.245 m", "0.01 m", "half-even"),
@@ -160,7 +178,6 @@ for terms in [["1 km", "1 m", "1 mm"], ["1e-900 m", "1 m", "-1e-900 m"], ["1 h",
     case(f"sum of {terms}, in every order", "sumAll", terms, e)
 
 # Equal values, same outcome: each case again with its quantities written in other units of their dimension.
-# divide and pow are left out: their outcome depends on how the arguments are written (see the README).
 by_dimension = {}
 for sym, (dim, f) in units.items():
     if sym: by_dimension.setdefault(dim_text(dim), []).append((sym, f))
@@ -191,7 +208,6 @@ def rewritings(text):
 
 variants = []
 for c in cases:
-    if c["op"] in ("divide", "pow"): continue
     options = [rewritings(a) for a in c["args"]]
     # the plainest other writing of each argument, then a second one: two variants a case at most
     for i in range(2):

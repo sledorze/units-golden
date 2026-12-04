@@ -46,7 +46,7 @@
     },
     "unit": {
       "type": "string",
-      "description": "convert, convertRounded: the unit's symbol."
+      "description": "convert, convertRounded: the unit's symbol; divide, pow: a unit to convert the result into (`km/h`)."
     },
     "scale": {
       "type": "integer",

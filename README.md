@@ -194,6 +194,11 @@ written, or null) for encode families. `conformance/check.mjs` reports the measu
 
 ## Operations
 
+The operation cases are frozen: [quantity-spec](https://github.com/LesCommitters/quantity-spec) supersedes them, with
+suites per profile and levels of support. It vendors these cases at a pinned commit and checks that each states its
+oracle's outcome for a decimal amount in the unit asked (its level `decimal-amounts`); new operation cases go there.
+This dataset keeps reading and writing text, which the specification does not cover.
+
 `cases/operations.jsonl` holds arithmetic on quantities. The `args` are read with the `plain` codec, and `expect` is
 the exact outcome:
 

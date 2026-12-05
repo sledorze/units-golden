@@ -208,7 +208,7 @@ An outcome is one of:
 - a value, as decoded quantities are given (see Values);
 - a reason the result does not exist: `division-by-zero`, `non-terminating` (no finite decimal form: round it
   explicitly), `out-of-domain` (an argument outside the operation's domain, such as a quantum that is not
-  positive), `out-of-range`;
+  positive, or allocation weights that are all zero: a zero divisor is a quantity, weights are a parameter), `out-of-range`;
 - `refused` when the arguments' dimensions do not allow the operation (`1 m + 1 s`), which typed implementations
   refuse before running it;
 - `-1`, `0` or `1` for `compare`, and a list of values for `allocate` and `split`.

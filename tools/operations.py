@@ -162,7 +162,8 @@ def allocation(x, qu, ratios):
     if qu[1] <= 0: return "out-of-domain"
     n = x[1] / qu[1]
     if n.denominator != 1: return "out-of-domain"
-    if sum(ratios) == 0: return "division-by-zero"
+    # all-zero weights are an invalid parameter (a zero divisor is a quantity): out-of-domain, like a zero quantum
+    if sum(ratios) == 0: return "out-of-domain"
     sign = -1 if n < 0 else 1
     return [val(x[0], sign * s * qu[1]) for s in largest_remainder(abs(n.numerator), ratios)]
 for a, qu, rs in [("1 m", "1 mm", [1, 1, 1]), ("-1 m", "1 mm", [1, 1, 1]), ("100 m", "1 cm", [1, 2, 3, 4]), ("1 km", "1 m", [0, 3, 0]),

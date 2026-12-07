@@ -1510,34 +1510,34 @@
 {"quantity":"273152 m^3","codec":"short","features":["bounds","composed-units","lenient"],"expect":"273152 m^3"}
 {"quantity":"273152 m^3","codec":"strictMinuteFractions","features":["composed-units","fractions","marks","preferred","strict"],"expect":"273,152 m^3"}
 {"quantity":"273152 m^3","codec":"compactWhole","features":["composed-units","lenient","precision","unit-choice"],"expect":"273152 m^3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"plain","features":["composed-units","lenient"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"en","features":["composed-units","lenient","marks"],"expect":"-535,680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"fr","features":["composed-units","lenient","marks"],"expect":"-535 680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"de","features":["composed-units","lenient","marks"],"expect":"-535.680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"ch","features":["composed-units","lenient","marks"],"expect":"-535'680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"si","features":["composed-units","lenient","marks"],"expect":"-535 680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"in","features":["composed-units","indian","lenient","marks"],"expect":"-5,35,680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"before","features":["composed-units","lenient","marks","unit-before"],"expect":"-kg·m^5·s^-3 535,680"}
-{"quantity":"-535.68 m^3·kW^1","codec":"beforeParentheses","features":["composed-units","lenient","marks","parentheses","unit-before"],"expect":"(kg·m^5·s^-3 535,680)"}
-{"quantity":"-535.68 m^3·kW^1","codec":"parentheses","features":["composed-units","lenient","parentheses"],"expect":"(535680 kg·m^5·s^-3)"}
-{"quantity":"-535.68 m^3·kW^1","codec":"tight","features":["composed-units","lenient","tight"],"expect":"-535680kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"fractions","features":["composed-units","fractions","lenient"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"frFractions","features":["composed-units","fractions","lenient","marks"],"expect":"-535 680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"deFractionsBefore","features":["composed-units","fractions","lenient","marks","parentheses","unit-before"],"expect":"(kg·m^5·s^-3 535.680)"}
+{"quantity":"-535.68 m^3·kW^1","codec":"plain","features":["composed-units","lenient"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"en","features":["composed-units","lenient","marks"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"fr","features":["composed-units","lenient","marks"],"expect":"-535,68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"de","features":["composed-units","lenient","marks"],"expect":"-535,68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"ch","features":["composed-units","lenient","marks"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"si","features":["composed-units","lenient","marks"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"in","features":["composed-units","indian","lenient","marks"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"before","features":["composed-units","lenient","marks","unit-before"],"expect":"-kW·m^3 535.68"}
+{"quantity":"-535.68 m^3·kW^1","codec":"beforeParentheses","features":["composed-units","lenient","marks","parentheses","unit-before"],"expect":"(kW·m^3 535.68)"}
+{"quantity":"-535.68 m^3·kW^1","codec":"parentheses","features":["composed-units","lenient","parentheses"],"expect":"(535.68 kW·m^3)"}
+{"quantity":"-535.68 m^3·kW^1","codec":"tight","features":["composed-units","lenient","tight"],"expect":"-535.68kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"fractions","features":["composed-units","fractions","lenient"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"frFractions","features":["composed-units","fractions","lenient","marks"],"expect":"-535,68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"deFractionsBefore","features":["composed-units","fractions","lenient","marks","parentheses","unit-before"],"expect":"(kW·m^3 535,68)"}
 {"quantity":"-535.68 m^3·kW^1","codec":"base","features":["composed-units","lenient","unit-choice"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"compact","features":["composed-units","lenient","unit-choice"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"preferredKmh","features":["composed-units","lenient","preferred"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"cents","features":["composed-units","lenient","precision"],"expect":"-535680.00 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"strict","features":["composed-units","strict"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"frStrict","features":["composed-units","marks","strict"],"expect":"-535 680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"compound","features":["composed-units","compound","lenient"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"spaceProduct","features":["composed-units","lenient","space-product"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"compoundSpaceProduct","features":["composed-units","compound","lenient","space-product"],"expect":"-535680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"beforeFractionsSpaceProduct","features":["composed-units","fractions","lenient","space-product","unit-before"],"expect":"-kg·m^5·s^-3 535680"}
-{"quantity":"-535.68 m^3·kW^1","codec":"rejectExcess","features":["composed-units","lenient","precision"],"expect":"-535680.00 kg·m^5·s^-3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"compact","features":["composed-units","lenient","unit-choice"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"preferredKmh","features":["composed-units","lenient","preferred"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"cents","features":["composed-units","lenient","precision"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"strict","features":["composed-units","strict"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"frStrict","features":["composed-units","marks","strict"],"expect":"-535,68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"compound","features":["composed-units","compound","lenient"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"spaceProduct","features":["composed-units","lenient","space-product"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"compoundSpaceProduct","features":["composed-units","compound","lenient","space-product"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"beforeFractionsSpaceProduct","features":["composed-units","fractions","lenient","space-product","unit-before"],"expect":"-kW·m^3 535.68"}
+{"quantity":"-535.68 m^3·kW^1","codec":"rejectExcess","features":["composed-units","lenient","precision"],"expect":"-535.68 kW·m^3"}
 {"quantity":"-535.68 m^3·kW^1","codec":"short","features":["bounds","composed-units","lenient"],"expect":null}
-{"quantity":"-535.68 m^3·kW^1","codec":"strictMinuteFractions","features":["composed-units","fractions","marks","preferred","strict"],"expect":"-535,680 kg·m^5·s^-3"}
-{"quantity":"-535.68 m^3·kW^1","codec":"compactWhole","features":["composed-units","lenient","precision","unit-choice"],"expect":"-535680 kg·m^5·s^-3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"strictMinuteFractions","features":["composed-units","fractions","marks","preferred","strict"],"expect":"-535.68 kW·m^3"}
+{"quantity":"-535.68 m^3·kW^1","codec":"compactWhole","features":["composed-units","lenient","precision","unit-choice"],"expect":"-536 kW·m^3"}
 {"quantity":"5644.0 m^-1","codec":"plain","features":["composed-units","lenient"],"expect":"5644 m^-1"}
 {"quantity":"5644.0 m^-1","codec":"en","features":["composed-units","lenient","marks"],"expect":"5,644 m^-1"}
 {"quantity":"5644.0 m^-1","codec":"fr","features":["composed-units","lenient","marks"],"expect":"5 644 m^-1"}

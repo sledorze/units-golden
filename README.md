@@ -91,7 +91,7 @@ A codec's options (`codecs.json`) override the defaults in `options.json`:
 | `negative` | `minus`, `parentheses` | `-5 m`, or `(5 m)` |
 | `fractions` | boolean | write amounts with no finite decimal as fractions (`1/60 h`), and read them |
 | `precision` | `{ scale, mode, minimum? }` | round written amounts to `scale` decimals by `mode`; `minimum` decimals kept |
-| `unit` | `as-is`, `base`, `compact`, or `{ dimension: unit }` | the unit written: the quantity's own, the base unit, the largest prefix keeping the amount at least 1, or a preferred unit per dimension |
+| `unit` | `as-is`, `base`, `compact`, or `{ dimension: unit }` | the unit written: the quantity's own, the base unit, the largest power-of-ten unit keeping the amount at least 1, or a preferred unit per dimension |
 | `read` | `lenient`, `strict`, or flags | what is read besides what is written |
 
 ### Readings
@@ -179,9 +179,12 @@ written, or null) for encode families. `conformance/check.mjs` reports the measu
 - **Writers write only what their own reader reads back**, within `maximumLength` and the exponent bounds.
 - **Every text written is a fixed point**: read back and written again with the same codec, it is the same text.
   A compact unit is therefore the compact unit of the amount as written, rounded (`999.6 m` to no decimals is
-  `1 km`, not `1000 m`); a unit with no family among the symbols is compacted in its base unit's family, the base
-  unit included (`12 kWh/km` is `43.2 kN`, `1 km^3` is `1000000000 m^3`); and compact units with a precision
-  coarser than whole units are refused, since no unit then writes a value the same way twice.
+  `1 km`, not `1000 m`); and compact units with a precision coarser than whole units are refused, since no unit then
+  writes a value the same way twice.
+- **A compact unit depends on the value only** (quantity-spec D65): among the units of the dimension whose factor is a
+  power of ten, the largest keeping the amount at least 1, else the base unit (`1 min` is `60 s`, `1 mi` is
+  `1.609344 km`, `12 kWh/km` is `43.2 kN`). A dimension with no symbol takes one prefix, in the numerator of its
+  base unit's composition (NIST SP 811 6.2.5: `60 km/min` is `1 km/s`, `10 kV/mm` is `10 MV/m`).
 - **No ambiguity is resolved by guessing.** For example:
   - `1,234 km` is 1 234 km where `,` groups digits, 1.234 km where it is the decimal mark, and refused where no
     digits are grouped.
@@ -189,8 +192,11 @@ written, or null) for encode families. `conformance/check.mjs` reports the measu
   - `1 h 70 min` is refused as a compound amount.
   - `m 5 km` has a unit on both sides and is refused.
   - `٥ m` uses non-ASCII digits and is refused.
-- **Units are composed from symbols** of one dimension each. `km/h^2` is written `km/h^2`, never `m·s^-2×1/12960`.
-  A unit whose factor is a power of ten is never written as a negative power of a prefix (`mm^-2`).
+- **Units are composed from symbols** (quantity-spec TW23): a symbol, at the first power when of several base
+  dimensions, over or times a symbol of another single base dimension (`km/h^2`, `Wh/m`, `kW·m^3`, `N/nm`, `hPa/kg`;
+  never `N/J` nor `m/mL`), the plainest: the fewest symbols that are not coherent, then the smallest exponents, then
+  no prefix in the denominator. `km/h^2` is written `km/h^2`, never `m·s^-2×1/12960`; a coherent unit keeps its normal
+  form (`m·s^-2`). A unit whose factor is a power of ten is never written as a negative power of a prefix (`mm^-2`).
 
 ## Operations
 

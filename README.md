@@ -192,6 +192,7 @@ written, or null) for encode families. `conformance/check.mjs` reports the measu
   - `1 h 70 min` is refused as a compound amount.
   - `m 5 km` has a unit on both sides and is refused.
   - `٥ m` uses non-ASCII digits and is refused.
+  - `5·10^3 m` is refused: numbers are multiplied by `×` (SI Brochure 5.4.6), the half-high dot multiplies units.
 - **Units are composed from symbols** (quantity-spec TW23): a symbol, at the first power when of several base
   dimensions, over or times a symbol of another single base dimension (`km/h^2`, `Wh/m`, `kW·m^3`, `N/nm`, `hPa/kg`;
   never `N/J` nor `m/mL`), the plainest: the fewest symbols that are not coherent, then the smallest exponents, then

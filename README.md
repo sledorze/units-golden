@@ -1,5 +1,12 @@
 # units-golden
 
+> **Deprecated, archived.** This data is frozen and no longer maintained: it is superseded by
+> [quantity-spec](https://github.com/LesCommitters/quantity-spec), which specifies exact quantities and generates
+> the conformance suites libraries run, its own and these cases alike. quantity-spec vendors this repository's codecs,
+> features and operation cases verbatim at a pinned commit and checks them against its specification; where the two
+> differ, quantity-spec is right (for example, a codec now states how it writes an amount with no finite decimal,
+> where this data's `fractions` and `precision` left it to a default). Use quantity-spec's suites for new work.
+
 Golden test data for reading and writing physical quantities as text: amounts with units such as `1 234,5 km`,
 `5 km/h^2`, `(12.50) €`, `1 h 30 min` or `½ h`.
 
